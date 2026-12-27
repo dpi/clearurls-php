@@ -213,7 +213,8 @@ vendor/bin/phpunit tests/PerformanceTest.php --verbose
 - Fetches from https://rules2.clearurls.xyz/data.minify.json
 - Compiles all regex patterns
 - Generates optimized PHP code (src/Rules.php)
-- Caches rules locally for offline builds with `--local` flag
+- With `--local`, clones https://github.com/ClearURLs/Rules instead and extracts `data.min.json` from it
+- Caches rules locally (`build/data.min.json`), used as a fallback when fetching fails
 
 ## How It Works
 
@@ -257,11 +258,15 @@ The build script compares the SHA-256 hash of fetched rules against the previous
 - **Rules changed**: Updates `updatedAt` timestamp in metadata → triggers new release
 - **Rules unchanged**: Preserves existing `updatedAt` timestamp → no new release
 
-Use the `--local` flag to skip fetching and compile from cached rules:
+Use the `--local` flag to get the rules from the [ClearURLs/Rules](https://github.com/ClearURLs/Rules) git repository instead of the website (requires `git`):
 
 ```bash
 php build/compile-rules.php --local
 ```
+
+This clones the repository to a temporary directory and reads its `data.min.json`. The rules are minified the same way the upstream build does it, so the result is byte-identical to the published `data.minify.json`. The commit that last changed the rules is recorded in `build/data.meta.json` (`commit`, `commitDate`).
+
+If fetching fails in either mode, the script falls back to the cached `build/data.min.json`.
 
 ### Automated Rules Updates (GitHub Actions)
 
