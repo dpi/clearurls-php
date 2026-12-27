@@ -1,6 +1,5 @@
 {
-    "name": "klkvsk/clearurls",
-    "version": "1.0.20251126",
+    "name": "dpi/clearurls-php",
     "description": "High-performance PHP library for removing tracking parameters from URLs using ClearURLs ruleset",
     "type": "library",
     "license": "MIT",
@@ -15,13 +14,7 @@
         "clearurls",
         "cleanurls"
     ],
-    "homepage": "https://github.com/klkvsk/clearurls-php",
-    "authors": [
-        {
-            "name": "Mike Kulakovsky",
-            "homepage": "https://github.com/klkvsk"
-        }
-    ],
+    "homepage": "https://github.com/dpi/clearurls-php",
     "require": {
         "php": ">=8.3"
     },
